@@ -1,0 +1,29 @@
+[package]
+name = "dotterel-gui"
+description = "Graphical frontend for dotterel."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "dotterel-gui"
+path = "src/main.rs"
+
+[dependencies]
+dotterel-core = { workspace = true }
+# The house component kit + theming (sibling repo). iced is re-exported as
+# rime::iced; depending on it directly as well is for the application entry
+# point, and cargo unifies the two to one 0.14.x.
+# `native`: the macOS window chrome, material and Dock icon (rime holds the
+# unsafe AppKit calls); `app-icon`: the icon drawn from assets/icon.svg.
+rime = { path = "../../../../rime/rime", features = ["native", "app-icon"] }
+iced = { version = "0.14", features = ["canvas", "advanced", "image-without-codecs"] }
+# Native Open/Save dialogs; iced has none.
+rfd = "0.15"
+
+[dev-dependencies]
+dotterel-fixtures = { workspace = true }
+# Headless rendering and the test Harness (rime's `testing`).
+rime = { path = "../../../../rime/rime", features = ["native", "app-icon", "testing"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile = "3"

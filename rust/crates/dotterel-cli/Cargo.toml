@@ -1,0 +1,25 @@
+[package]
+name = "dotterel-cli"
+description = "The dotterel command line: turn images into text art."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "dotterel"
+path = "src/main.rs"
+
+[dependencies]
+dotterel-core = { workspace = true }
+dotterel-tui = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+# The terminal's size, so art fits the window by default.
+terminal_size = "0.4"
+# `--json`.
+serde_json = "1"
+
+[dev-dependencies]
+dotterel-fixtures = { workspace = true }
+tempfile = "3"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"

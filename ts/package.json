@@ -1,0 +1,18 @@
+{
+  "name": "@dotterel/ts",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "dotterel for TypeScript: the Rust engine compiled to WebAssembly, behind a typed API, for the browser and Node.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build:wasm": "cd ../rust/wasm && RUSTFLAGS=\"--remap-path-prefix=$HOME=~ --remap-path-prefix=$(cd ../.. && pwd)=dotterel\" wasm-pack build --target web --out-dir pkg-web && cd ../../ts && cp ../rust/wasm/pkg-web/dotterel_wasm.js ../rust/wasm/pkg-web/dotterel_wasm.d.ts ../rust/wasm/pkg-web/dotterel_wasm_bg.wasm ../rust/wasm/pkg-web/dotterel_wasm_bg.wasm.d.ts src/wasm/",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.8"
+  }
+}

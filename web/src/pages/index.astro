@@ -1,0 +1,419 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Demo from "../components/Demo.tsx";
+
+// The single source for the repository URL. Update it here once it is published.
+const REPO = "https://github.com/alleato-llc/dotterel";
+
+// The styles, as `dotterel styles` describes them. Every picture is dotterel's
+// own PNG output of the same photo at 48 columns, written by scripts/site.sh.
+const styles = [
+  {
+    name: "ramp",
+    body: "A character per cell by brightness, from a ramp of characters dark to bright. Bring your own with --chars.",
+    needs: "any font",
+  },
+  {
+    name: "half",
+    body: "Half blocks: two pixels per cell, one colour above and one below.",
+    needs: "block elements (nearly every font)",
+  },
+  {
+    name: "quadrant",
+    body: "Quadrant blocks: 2×2 pixels per cell, split into the two colours that fit them best.",
+    needs: "block elements (nearly every font)",
+  },
+  {
+    name: "sextant",
+    body: "Sextant blocks: 2×3 pixels per cell, two colours.",
+    needs: "Unicode 13 sextants (some fonts)",
+  },
+  {
+    name: "octant",
+    body: "Octant blocks: 2×4 pixels per cell, two colours. The most detail per character of the mosaics.",
+    needs: "Unicode 16 octants (few fonts yet)",
+  },
+  {
+    name: "braille",
+    body: "Braille dots: 2×4 dots per cell, dithered so on and off can show tone.",
+    needs: "braille (most fonts or fallbacks)",
+  },
+  {
+    name: "edges",
+    body: "Line art: | / - \\ _ along the edges it finds, with a ramp filling the flat parts.",
+    needs: "any font",
+  },
+  {
+    name: "glyph",
+    body: "The character whose shape best fits each cell, matched against the font's own drawings of them.",
+    needs: "any font",
+  },
+];
+
+const depths = [
+  {
+    name: "24-bit",
+    badge: "truecolor",
+    body: "Every colour exactly. What most modern terminals show, and what PNG, HTML and SVG use unless you choose otherwise.",
+  },
+  {
+    name: "256 colours",
+    badge: "xterm",
+    body: "The xterm colour cube and its grays, for terminals that stop short of 24-bit.",
+  },
+  {
+    name: "16 colours",
+    badge: "ansi",
+    body: "The sixteen terminal colours. In a terminal they are whatever your theme makes them, so the same art looks different from one theme to the next.",
+  },
+  {
+    name: "None",
+    badge: "plain",
+    body: "Characters only: what you get when the output is piped or NO_COLOR is set, unless you ask for colour.",
+  },
+];
+
+// The palette examples: quadrants at 48 columns, Floyd-Steinberg dithered.
+const palettes = [
+  { name: "pico8", body: "the PICO-8 fantasy console's sixteen colours" },
+  { name: "ansi16", body: "the 16 terminal colours, as xterm defines them" },
+  { name: "cga", body: "CGA palette 1, high intensity: black, cyan, magenta, white" },
+  { name: "gameboy", body: "the original Game Boy's four greens" },
+];
+
+const frontends = [
+  {
+    name: "dotterel",
+    badge: "command line",
+    body: "Art on stdout: ANSI in a terminal, plain text when piped, sized to fit the window. -o writes a file whose extension picks the format: .txt, .ans, .png, .html or .svg. Nothing is overwritten without --force, and the input image never is.",
+  },
+  {
+    name: "dotterel tui",
+    badge: "terminal",
+    body: "The terminal as the preview: settings down the left, the art filling the rest, redrawn as you change them. Open and save by typing a path; Tab hides the panel for a full-width picture.",
+  },
+  {
+    name: "dotterel-gui",
+    badge: "desktop",
+    body: "A window with the controls on the left and a live preview on the right that is exactly the PNG Save writes. Drop an image on it, copy the art as text or ANSI, or save it in any of the five formats.",
+  },
+];
+---
+
+<Layout
+  title="dotterel: turn images into text art"
+  description="Turn a picture into text art: ASCII ramps, Unicode block mosaics, braille, line art and glyph matching, in monochrome, 16, 256 or 24-bit colour. A command line, a terminal UI and a desktop window, and a demo that runs in your browser."
+>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Text art · blocks, braille, glyphs · Rust</span>
+      <h1>dotterel</h1>
+      <p class="tagline">Turn a picture into characters.</p>
+      <p class="lead">
+        dotterel draws an image with text: an ASCII ramp, Unicode block
+        mosaics, braille dots, line art, or the characters whose shapes best
+        fit the picture, in anything from monochrome to 24-bit colour. Print it
+        in your terminal, shape it in a terminal UI or a desktop window, and
+        save it as text, ANSI, PNG, HTML or SVG.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#demo">Try it in your browser</a>
+        <a class="btn ghost" href={REPO}>View the source</a>
+      </div>
+
+      <div class="art-frame">
+        <img
+          src="/art/hero.png"
+          width="1680"
+          height="1664"
+          alt="A photo of colourful popcorn drawn in octant block characters, 120 columns wide, in 24-bit colour."
+        />
+      </div>
+      <p class="shot-caption">
+        A photo of popcorn as 120 columns of octant blocks. Every picture on
+        this page is dotterel's own output.
+      </p>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <h2>Try it in your browser</h2>
+      <p class="sub">
+        This is the real engine, compiled to WebAssembly: the same code the
+        command line and the window run, drawing the same PNG they would save.
+        Start from the sample photo, or use one of your own.
+      </p>
+      <Demo client:only="preact" />
+    </div>
+  </section>
+
+  <section id="styles">
+    <div class="wrap">
+      <h2>Eight ways to draw it</h2>
+      <p class="sub">
+        A style decides how a cell's pixels become a character. Some need
+        nothing but letters; the finer block mosaics need a font that has
+        them. The same photo, 48 columns wide, in each:
+      </p>
+      <div class="gallery">
+        {
+          styles.map((s) => (
+            <figure>
+              <img
+                src={`/art/${s.name}.png`}
+                width="576"
+                height="572"
+                loading="lazy"
+                alt={`The popcorn photo drawn in the ${s.name} style.`}
+              />
+              <figcaption>
+                <b>{s.name}</b>
+                {s.body}
+                <small>In a terminal: {s.needs}</small>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <pre class="snippet mono" style="margin-top: 1.2rem;"><code>$ dotterel popcorn.jpg -s glyph -w 48 -c truecolor -o glyph.png
+Wrote 48×23 glyph art to glyph.png.</code></pre>
+      <p class="fine">
+        PNG output draws every block, mosaic and braille character itself, so
+        it shows them whatever fonts you have. In a terminal, sextants need a
+        font with Unicode 13's legacy computing characters and octants one with
+        Unicode 16's, which few terminal fonts have yet. Glyph matching is
+        exact in PNG, which uses dotterel's own font (JetBrains Mono), and close
+        in a terminal, which uses yours.
+      </p>
+    </div>
+  </section>
+
+  <section id="color">
+    <div class="wrap">
+      <h2>As much colour as you have</h2>
+      <p class="sub">
+        In a terminal, dotterel uses the most colour the terminal says it
+        supports, and none when the output is piped. Ask for any depth, snap
+        to a palette, or dither to make a few colours look like more.
+      </p>
+      <div class="grid pairs">
+        {
+          depths.map((d) => (
+            <div class="card">
+              <h3>
+                {d.name}
+                <span class="badge">{d.badge}</span>
+              </h3>
+              <p>{d.body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <h3 class="flow-title">Palettes</h3>
+      <p class="sub">
+        A palette limits the art to a fixed set of colours. These are quadrant
+        mosaics, Floyd-Steinberg dithered; Atkinson and two ordered (Bayer)
+        patterns are there too.
+      </p>
+      <div class="gallery">
+        {
+          palettes.map((p) => (
+            <figure>
+              <img
+                src={`/art/palette-${p.name}.png`}
+                width="576"
+                height="572"
+                loading="lazy"
+                alt={`The popcorn photo as quadrant blocks in the ${p.name} palette.`}
+              />
+              <figcaption>
+                <b>{p.name}</b>
+                {p.body}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="fine">
+        Colours are matched in Oklab, where distance follows what the eye sees,
+        and averaged in linear light, so a cell of red and green pixels does
+        not come out muddy. Brightness, contrast, gamma, saturation and invert
+        adjust the picture first.
+      </p>
+    </div>
+  </section>
+
+  <section id="frontends">
+    <div class="wrap">
+      <h2>Three frontends, one engine</h2>
+      <p class="sub">
+        Everything that matters is in one library. The frontends turn what you
+        asked for into a request, let the engine check it, and show what it
+        draws, so the same settings give the same art from any of them.
+      </p>
+      <div class="grid">
+        {
+          frontends.map((f) => (
+            <div class="card">
+              <h3>
+                {f.name}
+                <span class="badge">{f.badge}</span>
+              </h3>
+              <p>{f.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <pre class="snippet mono" style="margin-top: 1.2rem;"><code>dotterel cat.jpg                                # fits the terminal, in the colour it supports
+dotterel cat.jpg -s sextant -w 100              # two-colour block mosaic
+dotterel cat.jpg -s braille -c none --invert    # dark dots for a light background
+dotterel cat.jpg -s edges --edge-threshold 0.2  # line art
+dotterel cat.jpg -s half -p gameboy -o cat.png  # four greens, drawn as PNG
+dotterel tui cat.jpg                            # shape it interactively</code></pre>
+    </div>
+  </section>
+
+  <section id="layers">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">
+        A picture passes through one pipeline whichever style draws it. Its
+        middle is a grid of coloured characters: everything before it knows
+        nothing about output formats, and everything after it knows nothing
+        about pixels.
+      </p>
+      <div class="layers">
+        <div class="layer">
+          <div>
+            <b>The image is decoded.</b>
+            <span>
+              {" "}PNG, JPEG, GIF, WebP, BMP or TIFF, turned upright by its EXIF
+              orientation, with transparency laid over a background you choose.
+              The image is untrusted: its size is checked before it is decoded.
+            </span>
+          </div>
+        </div>
+        <div class="layer">
+          <div>
+            <b>It is fitted to a grid.</b>
+            <span>
+              {" "}A width, a height, or the terminal's size becomes columns and
+              rows. Character cells are about twice as tall as they are wide,
+              and the grid corrects for it: exactly for PNG, from the font, and
+              by a terminal's usual proportions otherwise.
+            </span>
+          </div>
+        </div>
+        <div class="layer">
+          <div>
+            <b>It is resampled once, and adjusted.</b>
+            <span>
+              {" "}Each style says how many dots a cell holds (one for a ramp,
+              2×4 for braille and octants), and the picture is resampled to
+              exactly that. Tone adjustments happen in Oklab.
+            </span>
+          </div>
+        </div>
+        <div class="layer">
+          <div>
+            <b>A style picks each character.</b>
+            <span>
+              {" "}The mosaics split each cell's pixels into the two colours that
+              fit them best, and the split is the character. Glyph matching
+              compares each cell with the font's drawing of every candidate
+              character and keeps the closest in shape.
+            </span>
+          </div>
+        </div>
+        <div class="layer">
+          <div>
+            <b>Colours are reduced.</b>
+            <span>
+              {" "}To the depth and palette asked for, dithered as chosen, in
+              Oklab.
+            </span>
+          </div>
+        </div>
+        <div class="layer">
+          <div>
+            <b>An exporter writes it.</b>
+            <span>
+              {" "}Plain text, ANSI escapes, or a PNG, HTML or SVG drawn with the
+              embedded font. The desktop window's preview and this page's demo
+              are the PNG exporter's output, so what you see is what is saved.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verified">
+    <div class="wrap">
+      <h2>How we know it works</h2>
+      <p class="sub">
+        Each part has its own tests, driven the way it is really used.
+      </p>
+      <ul class="checks">
+        <li>
+          <b>The mosaic tables are checked, not trusted</b>: they are generated
+          from the Unicode database, and a test draws every block character
+          and reads its pattern back.
+        </li>
+        <li>
+          <b>The command line is tested by running it</b>, the terminal UI by
+          key presses against an in-memory terminal, and the window through its
+          state machine and a headless render of the real widgets.
+        </li>
+        <li>
+          <b>Hostile input is bounded</b>: image dimensions and the cell grid
+          are capped, every decode goes through one function, and the parsers
+          are run against random input, none of which may make them panic.
+        </li>
+        <li>
+          <b>The only escapes are its own</b>: characters you supply for a ramp
+          are checked for control characters, so the only escape sequences
+          written to a terminal are the ones dotterel generates.
+        </li>
+        <li>
+          <b>Files are safe</b>: writes are atomic, nothing is overwritten
+          without consent, and the input image never is.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="source">
+    <div class="wrap">
+      <h2>Build and run</h2>
+      <p class="sub">
+        dotterel is a Rust workspace with a TypeScript package beside it. Its
+        engine is pure Rust with no system libraries, which is how it also
+        compiles to WebAssembly; the desktop window builds against a sibling
+        checkout of rime.
+      </p>
+      <pre class="snippet mono"><code>cd rust
+cargo build --release        # target/release/dotterel and dotterel-gui
+
+target/release/dotterel photo.jpg                 # art in your terminal
+target/release/dotterel photo.jpg -s octant -o art.png
+target/release/dotterel tui photo.jpg             # shape it interactively
+target/release/dotterel-gui photo.jpg             # or in a window
+target/release/dotterel styles                    # every style, and what it needs</code></pre>
+
+      <div class="note" style="margin-top: 1.5rem;">
+        <b>What to expect.</b> How art looks in a terminal depends on the
+        terminal: its font decides which block characters appear, and its
+        theme decides the 16 colours. PNG, HTML and SVG output carry their own
+        font, so they look the same everywhere.
+      </div>
+
+      <div class="cta" style="justify-content: flex-start; margin-top: 1.5rem;">
+        <a class="btn primary" href={REPO}>Browse the code</a>
+        <a class="btn ghost" href={`${REPO}/blob/main/README.md`}>Read the docs</a>
+      </div>
+    </div>
+  </section>
+</Layout>
