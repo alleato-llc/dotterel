@@ -659,6 +659,35 @@ footer.site .wrap {
   padding: 0.5rem 0.6rem;
 }
 
+/* One chevron of our own: Safari draws a cramped up-and-down pair against the
+   edge of a styled select, and every browser draws its own. Its colour is the
+   theme's --muted, spelled out because a data URL cannot read a variable. */
+:root,
+:root[data-theme="light"] {
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2351676c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239fc0c9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.demo-field select {
+  height: 2.45rem;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem;
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.7rem auto;
+  cursor: pointer;
+}
+
+.demo-field select:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .demo-field textarea {
   resize: vertical;
   font-family: ui-monospace, monospace;
@@ -846,10 +875,14 @@ footer.site .wrap {
 
 .demo-file {
   position: relative;
+  display: flex;
+  align-items: center;
   justify-content: center;
+  /* The height of the selects beside it. */
+  height: 2.45rem;
   cursor: pointer;
   font-size: 0.92rem;
-  padding: 0.5rem 0.8rem;
+  padding: 0 0.8rem;
 }
 
 .demo-file.is-disabled {
