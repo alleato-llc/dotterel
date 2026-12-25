@@ -70,3 +70,12 @@ npx tsc --noEmit -p .
 A successful build (static output in `dist/`) and a clean type check are the
 checks. Then look at it in both themes and at a phone width, and use the demo:
 a rendered page is the one artifact no build step inspects.
+
+## Deploy
+
+A push to `main` that touches `web/`, `ts/src/` (or `salpa.yaml`, or the
+workflow) deploys the page to `dotterel.alleato.dev`:
+`.github/workflows/deploy-site.yml` runs `salpa deploy`, which builds `web/`,
+syncs `web/dist` to the bucket and invalidates CloudFront, as `../salpa.yaml`
+says. The bucket, the CDN and the deploy role are provisioned in the
+infrastructure repo (`nycjv321-infrastructure`, `projects/dotterel`).
