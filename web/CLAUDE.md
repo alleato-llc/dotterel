@@ -37,10 +37,12 @@ stylesheet structure and class names) so they stay one family.
   picture shown is the core's PNG export. Its menus come from the engine. Do
   not reimplement or approximate any of the engine here; see the top-level
   CLAUDE.md.
-- `public/art/` holds every picture on the page, and `public/demo/photo.jpg`
-  the demo's starting picture. All of it is real dotterel output written by
+- `public/art/` holds every picture on the page, `public/screenshots/` the
+  desktop window (a light and a dark capture of each, shown by theme with
+  `.shot-light` / `.shot-dark`; the repo README links `octant-light.png`), and
+  `public/demo/photo.jpg` the demo's starting picture. All of it is real dotterel output written by
   `../scripts/site.sh <photo>`; rerun it when a style, a palette or the
-  renderer changes. The published pictures are from the maintainer's own
+  renderer changes, and when the window changes. The published pictures are from the maintainer's own
   photo; never use a photo you may not publish.
 - `public/favicon.svg` is a copy of the app icon,
   `../rust/crates/dotterel-gui/assets/icon.svg`, and `public/apple-touch-icon.png`

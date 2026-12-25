@@ -61,6 +61,8 @@ with the controls on the left, and the preview on the right is exactly the
 PNG that **Save…** writes (or `.txt`/`.ans`/`.html`/`.svg`, by the name you
 give). **Copy text** and **Copy ANSI** put the art on the clipboard.
 
+![The dotterel window: settings on the left, a photo drawn in octant blocks on the right](web/public/screenshots/octant-light.png)
+
 ## What to expect
 
 - Sextants need a font with Unicode 13 legacy-computing characters, and octants

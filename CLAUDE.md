@@ -19,7 +19,8 @@ user-facing description. It has three parts:
   are in `web/CLAUDE.md`.
 
 `scripts/site.sh <photo>` rewrites every picture on the landing page with the
-release CLI.
+release CLI, and the window captures with the GUI's headless `shot` example
+(`rust/crates/dotterel-gui/examples/shot.rs`).
 
 ## One engine
 
@@ -40,7 +41,7 @@ to a `RenderForm` and shows what the core draws. That holds across languages:
 
 After changing the engine: run the Rust gate, rebuild the WebAssembly, run the
 TypeScript tests, and rerun `scripts/site.sh` if a style, palette or the
-renderer changed.
+renderer changed (or the window, for its captures).
 
 ## Gates
 

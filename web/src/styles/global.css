@@ -924,3 +924,53 @@ footer.site .wrap {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ---------- desktop screenshots (theme-matched) ---------- */
+
+/* Each capture exists in a light and a dark copy; only the one matching the
+   page theme is shown. The frame reserves the capture's aspect ratio, so
+   switching theme or loading the image never shifts the layout. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shot-frame {
+  aspect-ratio: 1620 / 1098;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 44px var(--shadow);
+  background: var(--surface);
+}
+
+.shot-frame a,
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-theme="dark"] .shot-light,
+:root[data-theme="light"] .shot-dark {
+  display: none;
+}
+
+.shot-caption {
+  color: var(--faint);
+  font-size: 0.86rem;
+  text-align: center;
+  margin: 0.8rem 0 0;
+}
+
+@media (max-width: 800px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}
