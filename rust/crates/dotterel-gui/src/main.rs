@@ -2,6 +2,9 @@
 //! supplies what needs a real machine: native file dialogs, a place to
 //! remember the theme, and a thread to run [`Job`]s on.
 
+// A release build on Windows is a windowed program: no console behind it.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use std::path::{Path, PathBuf};
 
 use dotterel_gui::{native, view, App, Dialogs, Effect, Job, Message};

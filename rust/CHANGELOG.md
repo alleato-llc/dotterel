@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Releases: the desktop app ships as a signed, notarized universal macOS
+  `dotterel.dmg` and portable Linux and Windows binaries (x86-64 and ARM64),
+  built and published by salpa (`salpa.yaml`, `../.github/workflows/release.yml`).
+  A release build on Windows opens no console window behind the app.
+
 - Engine: decoding (PNG, JPEG, GIF, WebP, BMP, TIFF, with EXIF orientation and
   size limits), area-averaged resampling in linear light, Oklab adjustments,
   dithering (Floyd–Steinberg, Atkinson, Bayer 4/8).

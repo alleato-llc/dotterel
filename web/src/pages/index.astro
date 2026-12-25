@@ -1,6 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Demo from "../components/Demo.tsx";
+import Download from "../components/Download.tsx";
+import { resolveDownloads } from "../lib/releases";
+
+// The desktop app's download links, from the newest release, resolved at
+// build time and handed to the <Download> island, which picks one for the
+// visitor's platform.
+const downloads = await resolveDownloads();
 
 // The single source for the repository URL. Update it here once it is published.
 const REPO = "https://github.com/alleato-llc/dotterel";
@@ -112,13 +119,13 @@ const frontends = [
       <p class="lead">
         dotterel draws an image with text: an ASCII ramp, Unicode block
         mosaics, braille dots, line art, or the characters whose shapes best
-        fit the picture, in anything from monochrome to 24-bit colour. Print it
-        in your terminal, shape it in a terminal UI or a desktop window, and
-        save it as text, ANSI, PNG, HTML or SVG.
+        fit the picture, in anything from monochrome to 24-bit colour. Shape it
+        in the desktop app for macOS, Windows and Linux, or print it in your
+        terminal, and save it as text, ANSI, PNG, HTML or SVG.
       </p>
       <div class="cta">
-        <a class="btn primary" href="#demo">Try it in your browser</a>
-        <a class="btn ghost" href={REPO}>View the source</a>
+        <Download client:load {...downloads} />
+        <a class="btn ghost" href="#demo">Try it in your browser</a>
       </div>
 
       <div class="art-frame">
@@ -136,25 +143,14 @@ const frontends = [
     </div>
   </section>
 
-  <section id="demo">
-    <div class="wrap">
-      <h2>Try it in your browser</h2>
-      <p class="sub">
-        This is the real engine, compiled to WebAssembly: the same code the
-        command line and the window run, drawing the same PNG they would save.
-        Start from the sample photo, or use one of your own.
-      </p>
-      <Demo client:only="preact" />
-    </div>
-  </section>
-
   <section id="desktop">
     <div class="wrap">
-      <h2>Or on your desktop</h2>
+      <h2>The desktop app</h2>
       <p class="sub">
-        <code>dotterel-gui</code> puts every setting beside a live preview, which is
-        exactly the PNG Save writes. Drop an image on the window, shape it, then
-        save it or copy the art as text.
+        Every setting sits beside a live preview, which is exactly the PNG
+        Save writes. Drop an image on the window, shape it, then save it in any
+        of the five formats or copy the art as text or ANSI. One download, for
+        macOS, Windows or Linux.
       </p>
       <div class="shots">
         <figure>
@@ -204,6 +200,22 @@ const frontends = [
           <figcaption class="shot-caption">Quadrant blocks, in the PICO-8 palette's sixteen colours.</figcaption>
         </figure>
       </div>
+      <div class="cta" style="margin-top: 1.8rem;">
+        <Download client:load {...downloads} />
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <h2>Try it in your browser</h2>
+      <p class="sub">
+        A taste of the app before you download it: this is the real engine,
+        compiled to WebAssembly, the same code the desktop app and the command
+        line run, drawing the same PNG they would save. Start from the sample
+        photo, or use one of your own.
+      </p>
+      <Demo client:only="preact" />
     </div>
   </section>
 

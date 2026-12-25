@@ -81,3 +81,10 @@ workflow) deploys the page to `dotterel.alleato.dev`:
 syncs `web/dist` to the bucket and invalidates CloudFront, as `../salpa.yaml`
 says. The bucket, the CDN and the deploy role are provisioned in the
 infrastructure repo (`nycjv321-infrastructure`, `projects/dotterel`).
+
+The download buttons (`src/components/Download.tsx`, matched to the visitor's
+platform) link the newest `rust-v*` release's fixed asset names, looked up
+when the page is built (`src/lib/releases.ts`); with no release, or no
+network, they fall back to the source build or the Releases page, and the
+build never fails. `../.github/workflows/release.yml` redeploys the page at
+the end of every release so the links follow it.

@@ -56,6 +56,12 @@ type; an existing file needs Enter a second time.
 
 ## Window
 
+Download the desktop app from the
+[latest release](https://github.com/alleato-llc/dotterel/releases): a signed
+`dotterel.dmg` for every Mac, or a single portable program for Windows or
+Linux (`dotterel-gui-<os>-<arch>`, unsigned; on Linux, mark it executable).
+Or build it yourself (below).
+
 `dotterel-gui [image]` opens a window: choose or drop an image, shape the art
 with the controls on the left, and the preview on the right is exactly the
 PNG that **Save…** writes (or `.txt`/`.ans`/`.html`/`.svg`, by the name you

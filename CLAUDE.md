@@ -51,7 +51,24 @@ renderer changed (or the window, for its captures).
 (cd web && npx tsc --noEmit -p . && npm run build)
 ```
 
-`.github/workflows/ci.yml` runs all three. Shared conventions: no em dashes in
+`.github/workflows/ci.yml` runs all three.
+
+## Releases
+
+The desktop app ships from `.github/workflows/release.yml`, modelled on
+soroban's Rust track and driven by salpa with `rust/salpa.yaml`: a signed,
+notarized universal `dotterel.dmg`, and portable `dotterel-gui-<os>-<arch>`
+binaries for Linux and Windows (x86-64 and ARM64), on one `rust-vX.Y.Z`
+GitHub release. Every push to `main` that touches `rust/` cuts one (patch
+bump; `#minor` or `#major` in the head commit's message bumps more), so put
+`[skip ci]` in a commit there that should not (docs, a changelog edit, tests
+only), and write the change under `## Unreleased` in `rust/CHANGELOG.md` in
+the same commit. The macOS leg needs the five Apple signing secrets on the
+repository (the workflow's header names them); the run checks for them
+before it tags anything. The release ends by redeploying the page, whose
+download links (`web/src/lib/releases.ts`) come from the newest release.
+The app icon in the bundle is `rust/crates/dotterel-gui/packaging/AppIcon.icns`;
+`scripts/icns.sh` redraws it from the SVG. Shared conventions: no em dashes in
 prose; comments explain why; no invented numbers (a figure on the page or in
 the README comes from a real run); be honest about limits (font coverage, 16
 colours following the terminal's theme).

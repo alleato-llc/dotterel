@@ -1,0 +1,36 @@
+# Release config for salpa (github.com/alleato-llc/salpa), run from rust/ (the
+# cargo workspace) by .github/workflows/release.yml on each platform of its
+# matrix. The deliverable is the desktop app, dotterel-gui. The landing page's
+# deploy config is the other salpa.yaml, at the repo root.
+#
+# One config, every leg: salpa's rust recipe signs and notarizes only on macOS
+# (one universal dmg) and ships a bare per-platform binary everywhere else
+# (dotterel-gui-<os>-<arch>[.exe], a name with no version in it), so the same
+# file drives all five legs. salpa looks for the binary at target/release/,
+# which is why it runs here, at the workspace root, and not in the crate.
+ecosystem: rust
+product: dotterel
+tag_prefix: rust-v # this repo's release namespace (rust-vX.Y.Z)
+
+# The release's gate (the workflow's test job runs `salpa test`): the same
+# workspace tests CI runs.
+test:
+  workspace: "cargo test --workspace"
+
+build:
+  bin: dotterel-gui # the crate's binary; the product names the .app and dmg
+  bundle_id: com.alleato.dotterel
+  icon: crates/dotterel-gui/packaging/AppIcon.icns # scripts/icns.sh draws it
+  universal: true # both Mac arches, lipo-fused: one notarized dmg for every Mac
+  sign: "Developer ID Application" # macOS only; ignored on the other legs
+  notarize: true
+  staple: true
+  package: dmg
+
+publish:
+  github: true # attach each leg's artifact to the rust-v<version> release
+  # No `latest:`: it copies each artifact to its name without the version,
+  # and the portable binaries' names have none, so the copy would land on
+  # itself and fail those legs. The workflow uploads the dmg a second time as
+  # dotterel.dmg instead, so every download has a name that stays the same
+  # from release to release, which the landing page links.
