@@ -62,7 +62,7 @@ jobs:
   # like CI. And the signing secrets, checked before anything is published.
   test:
     name: Tests
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -146,7 +146,7 @@ jobs:
   build-macos:
     name: macos-universal
     needs: [version]
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       GH_TOKEN: ${{ github.token }}
       BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
