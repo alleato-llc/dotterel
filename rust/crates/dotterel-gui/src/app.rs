@@ -23,16 +23,31 @@ use dotterel_core::style::Style;
 use dotterel_core::terminal::Terminal;
 use dotterel_core::{report, Canvas};
 use iced::window;
-use rime::theme::{builtin_themes, Palette as Theme};
+use rime::theme::{BuiltinTheme, Chrome, Palette as Theme};
 use rime::widgets::{Rgba, Texture};
 
 /// The theme that follows the operating system's light/dark appearance.
 pub const SYSTEM_THEME: &str = "System";
 
-/// The names the theme picker offers: "System" first, then rime's catalog.
+/// The named themes the picker offers. rime ships more (its retro ones, say
+/// `BuiltinTheme::Windows95`): add one here to offer it.
+pub const OFFERED: &[BuiltinTheme] = &[
+    BuiltinTheme::Dracula,
+    BuiltinTheme::Nord,
+    BuiltinTheme::GruvboxDark,
+    BuiltinTheme::SolarizedDark,
+    BuiltinTheme::SolarizedLight,
+    BuiltinTheme::GitHubLight,
+    BuiltinTheme::NeonNights,
+    BuiltinTheme::Phosphor,
+    BuiltinTheme::MacOsLight,
+    BuiltinTheme::MacOsDark,
+];
+
+/// The names the theme picker offers: "System" first, then [`OFFERED`].
 pub fn theme_names() -> Vec<&'static str> {
     std::iter::once(SYSTEM_THEME)
-        .chain(builtin_themes().iter().map(|(name, _, _)| *name))
+        .chain(OFFERED.iter().map(|theme| theme.name()))
         .collect()
 }
 
@@ -352,11 +367,15 @@ impl App {
                 rime::theme::MACOS_LIGHT
             };
         }
-        builtin_themes()
+        OFFERED
             .iter()
-            .find(|(name, _, _)| *name == self.theme_name)
-            .map(|(_, p, _)| *p)
-            .unwrap_or(rime::theme::MACOS_LIGHT)
+            .find(|theme| theme.name() == self.theme_name)
+            .map_or(rime::theme::MACOS_LIGHT, |theme| theme.palette())
+    }
+
+    /// The shape that goes with the palette: rime's own but for a retro theme.
+    pub fn chrome(&self) -> Chrome {
+        Chrome::for_theme(self.theme_name)
     }
 
     /// Whether the OS material shows through (System theme only: a named

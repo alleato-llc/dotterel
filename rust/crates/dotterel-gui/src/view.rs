@@ -24,6 +24,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
     let p = app.palette();
     // Every rime component below reads its colours from this scope.
     let _scope = theme::enter(p);
+    let _chrome = theme::enter_chrome(app.chrome());
 
     let mut header = row![].spacing(12).align_y(Alignment::Center);
     if app.unified_title_bar {
