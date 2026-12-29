@@ -88,6 +88,59 @@ const palettes = [
   { name: "gameboy", body: "the original Game Boy's four greens" },
 ];
 
+// Where the engine runs. What each version lacks is in its own README; keep these in
+// step with ../rust, ../swift and ../ts. Given the same picture, the three snippets
+// print the same bytes.
+const languages = [
+  {
+    name: "Rust",
+    badge: "the original",
+    where: "macOS, Windows, Linux",
+    body: "The engine and all three frontends. The other two are held to what it draws.",
+    has: { "text and ANSI": true, "PNG, HTML, SVG": true, "apps": true },
+    code: `use dotterel_core::export::ansi::to_ansi;
+use dotterel_core::render::{RenderOptions, render};
+use dotterel_core::{color::ColorDepth, load, style::Style};
+
+let image = load::decode(bytes)?;
+let options = RenderOptions {
+    style: Style::Half,
+    color: ColorDepth::Truecolor,
+    ..Default::default()
+};
+let canvas = render(&image, &options)?;
+print!("{}", to_ansi(&canvas, options.color));`,
+  },
+  {
+    name: "Swift",
+    badge: "written again",
+    where: "macOS; builds for iOS, untested",
+    body: "The engine in Swift, with nothing to link but the system. For Mac apps and terminal programs that want the characters themselves.",
+    has: { "text and ANSI": true, "PNG, HTML, SVG": false, "apps": false },
+    code: `import Dotterel
+
+let picture = try Picture.decode(data)
+let options = RenderOptions(style: .half, size: .width(80))
+let canvas = try picture.render(options)
+print(canvas.ansi(), terminator: "")`,
+  },
+  {
+    name: "TypeScript",
+    badge: "WebAssembly",
+    where: "browsers, Node",
+    body: "The Rust engine itself, compiled to WebAssembly, behind a typed API. It runs the demo on this page.",
+    has: { "text and ANSI": true, "PNG, HTML, SVG": true, "apps": false },
+    code: `import { loadSync, Picture } from "@dotterel/ts";
+
+loadSync(readFileSync(wasmPath));
+const picture = Picture.decode(bytes);
+const text = picture.render("ansi", {
+  style: "half", columns: 80, color: "truecolor",
+});`,
+  },
+];
+const abilities = Object.keys(languages[0].has) as (keyof (typeof languages)[0]["has"])[];
+
 const frontends = [
   {
     name: "dotterel",
@@ -109,11 +162,11 @@ const frontends = [
 
 <Layout
   title="dotterel: turn images into text art"
-  description="Turn a picture into text art: ASCII ramps, Unicode block mosaics, braille, line art and glyph matching, in monochrome, 16, 256 or 24-bit colour. A command line, a terminal UI and a desktop window, and a demo that runs in your browser."
+  description="Turn a picture into text art: ASCII ramps, Unicode block mosaics, braille, line art and glyph matching, in monochrome, 16, 256 or 24-bit colour. A command line, a terminal UI and a desktop window, and a demo that runs in your browser. For Rust, Swift and TypeScript."
 >
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">Text art · blocks, braille, glyphs · Rust</span>
+      <span class="eyebrow">Text art · Rust, Swift, TypeScript</span>
       <h1>dotterel</h1>
       <p class="tagline">Turn a picture into characters.</p>
       <p class="lead">
@@ -346,6 +399,66 @@ dotterel tui cat.jpg                            # shape it interactively</code><
     </div>
   </section>
 
+  <section id="languages">
+    <div class="wrap">
+      <h2>One engine, three languages</h2>
+      <p class="sub">
+        Use dotterel from your own program, on the desktop, in a Mac app or in
+        a web page. The same picture and options give the same characters in
+        each.
+      </p>
+      <div class="grid">
+        {
+          languages.map((l) => (
+            <div class="card">
+              <h3>
+                {l.name}
+                <span class="badge">{l.badge}</span>
+              </h3>
+              <p>{l.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="cmp-scroll" style="margin-top: 1.2rem;">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Language</th>
+              <th scope="col">Runs on</th>
+              {abilities.map((a) => <th scope="col">{a}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              languages.map((l) => (
+                <tr>
+                  <th scope="row">{l.name}</th>
+                  <td>{l.where}</td>
+                  {abilities.map((a) => <td>{l.has[a] ? "yes" : "no"}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      {
+        languages.map((l) => (
+          <Fragment>
+            <h3 class="flow-title">{l.name}</h3>
+            <pre class="snippet mono"><code>{l.code}</code></pre>
+          </Fragment>
+        ))
+      }
+      <p class="fine">
+        None of the three is in a package registry yet: they are built from the
+        repository. In Swift, photos can differ by a hair, because the system
+        decodes JPEGs there, and glyph matching knows ASCII, block and braille
+        characters only.
+      </p>
+    </div>
+  </section>
+
   <section id="layers">
     <div class="wrap">
       <h2>How it works</h2>
@@ -429,6 +542,11 @@ dotterel tui cat.jpg                            # shape it interactively</code><
       </p>
       <ul class="checks">
         <li>
+          <b>The engines are compared byte for byte</b>: the Rust and Swift
+          tests must both reproduce one shared set of renders, and a script sets
+          the two against each other on options picked at random.
+        </li>
+        <li>
           <b>The mosaic tables are checked, not trusted</b>: they are generated
           from the Unicode database, and a test draws every block character
           and reads its pattern back.
@@ -460,9 +578,9 @@ dotterel tui cat.jpg                            # shape it interactively</code><
     <div class="wrap">
       <h2>Build and run</h2>
       <p class="sub">
-        dotterel is a Rust workspace with a TypeScript package beside it. Its
-        engine is pure Rust with no system libraries, which is how it also
-        compiles to WebAssembly; the desktop window builds against a sibling
+        The apps are a Rust workspace, with the Swift and TypeScript packages
+        beside it. The Rust engine needs no system libraries, which is how it
+        also compiles to WebAssembly; the desktop window builds against a sibling
         checkout of rime.
       </p>
       <pre class="snippet mono"><code>cd rust

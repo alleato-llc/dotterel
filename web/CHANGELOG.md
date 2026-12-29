@@ -8,6 +8,9 @@ are in [web/CLAUDE.md](CLAUDE.md). Format:
 
 ### Added
 
+- A section on using the engine from Rust, Swift and TypeScript: where each runs,
+  what it has, and the same few lines in each.
+
 - Download buttons for the desktop app, matched to the visitor's platform,
   in the hero and the desktop section, linking the newest release (looked up
   at build time; the source build until there is one). The desktop section,

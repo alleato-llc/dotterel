@@ -25,7 +25,7 @@ stylesheet structure and class names) so they stay one family.
   gold accent as `--gold`), and so are the demo's rules. If dorado's palette
   changes, change it here too. The art gallery rules are this site's.
 - `src/pages/index.astro` is the page. Its content is data at the top of the
-  file (styles, colour depths, palettes, frontends) rendered by the markup
+  file (styles, colour depths, palettes, frontends, languages) rendered by the markup
   below.
 - `src/components/Demo.tsx` is the in-browser demo (a `client:only="preact"`
   island). It runs the real engine through the sibling TypeScript package
