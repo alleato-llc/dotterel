@@ -1,0 +1,36 @@
+# Renders both engines must reproduce byte for byte: fixtures/renders/<name>.ans.
+# Tab-separated: name, image, then `dotterel` options. After a change meant to
+# alter them, or a new line here, run scripts/parity.py --write.
+ramp-mono	scene.png	--style	ramp	--width	40	--color	none
+ramp-color	scene.png	--style	ramp	--width	40	--color	truecolor
+half-mono	scene.png	--style	half	--width	40	--color	none
+half-color	scene.png	--style	half	--width	40	--color	truecolor
+quadrant-mono	scene.png	--style	quadrant	--width	40	--color	none
+quadrant-color	scene.png	--style	quadrant	--width	40	--color	truecolor
+sextant-mono	scene.png	--style	sextant	--width	40	--color	none
+sextant-color	scene.png	--style	sextant	--width	40	--color	truecolor
+octant-mono	scene.png	--style	octant	--width	40	--color	none
+octant-color	scene.png	--style	octant	--width	40	--color	truecolor
+braille-mono	scene.png	--style	braille	--width	40	--color	none
+braille-color	scene.png	--style	braille	--width	40	--color	truecolor
+edges-mono	scene.png	--style	edges	--width	40	--color	none
+edges-color	scene.png	--style	edges	--width	40	--color	truecolor
+glyph-mono	scene.png	--style	glyph	--width	40	--color	none
+glyph-color	scene.png	--style	glyph	--width	40	--color	truecolor
+ramp-bg	scene.png	--style	ramp	--width	30	--color	truecolor	--color-target	bg
+ramp-both	scene.png	--style	ramp	--width	30	--color	truecolor	--color-target	both
+braille-bg	scene.png	--style	braille	--width	30	--color	truecolor	--color-target	bg
+braille-both	scene.png	--style	braille	--width	30	--color	truecolor	--color-target	both
+glyph-bg	scene.png	--style	glyph	--width	30	--color	truecolor	--color-target	bg
+glyph-both	scene.png	--style	glyph	--width	30	--color	truecolor	--color-target	both
+half-256	scene.png	--style	half	--width	40	--color	256
+quadrant-16-dithered	scene.png	--style	quadrant	--width	40	--color	16	--dither	floyd-steinberg
+half-gameboy-bayer	scene.png	--style	half	--width	40	--color	truecolor	--palette	gameboy	--dither	bayer8
+adjusted	scene.png	--style	half	--width	40	--color	truecolor	--brightness	0.1	--contrast	1.4	--gamma	1.3	--saturation	0.6
+ramp-inverted	scene.png	--style	ramp	--width	40	--color	none	--invert	--chars	 .oO@
+edges-rays	rays.png	--style	edges	--width	40	--color	none
+transparent	fade.png	--style	half	--width	30	--color	truecolor	--background	#204060
+palette-image	bars-palette.png	--style	half	--width	24	--color	truecolor
+16-bit-image	scene-16bit.png	--style	half	--width	30	--color	truecolor
+gray-image	gray.png	--style	braille	--width	30	--color	none
+stretched	bars.png	--style	quadrant	--width	50	--height	4	--color	truecolor

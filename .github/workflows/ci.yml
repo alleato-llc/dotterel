@@ -54,6 +54,34 @@ jobs:
         working-directory: dotterel/rust
         run: cargo test --workspace
 
+  # The Swift engine, and that it still draws what the Rust one does.
+  swift:
+    name: swift (test, parity)
+    runs-on: macos-latest
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      # The CLI's workspace names rime, so cargo wants it beside dotterel.
+      - uses: actions/checkout@v7
+        with:
+          path: dotterel
+      - uses: actions/checkout@v7
+        with:
+          repository: alleato-llc/rime
+          path: rime
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99.1"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: dotterel/rust
+      - name: Test
+        working-directory: dotterel
+        run: swift test
+      - name: Compare with the Rust engine
+        working-directory: dotterel
+        run: python3 scripts/parity.py --seed "$GITHUB_RUN_NUMBER"
+
   # The TypeScript package, against the committed WebAssembly build.
   ts:
     name: ts (typecheck, test)

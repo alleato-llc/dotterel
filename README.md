@@ -88,11 +88,24 @@ const picture = Picture.decode(bytes);
 const png = picture.render("png", { style: "octant", columns: 100 });
 ```
 
+## Swift
+
+The `Dotterel` library is the engine written again in Swift, with no
+dependencies. It draws exactly what the command line draws; see
+[swift/README.md](swift/README.md).
+
+```swift
+let picture = try Picture.decode(data)
+print(try picture.render(RenderOptions(style: .half)).ansi())
+```
+
 ## Repository
 
 | Path | What |
 |---|---|
 | `rust/` | the engine (`dotterel-core`), the CLI, the TUI, the window, and the WebAssembly bindings (`rust/wasm`) |
+| `swift/` | the engine as a Swift library (its `Package.swift` is at the top) |
+| `fixtures/` | renders both engines have to reproduce |
 | `ts/` | `@dotterel/ts`, the TypeScript package over the WebAssembly build |
 | `web/` | the landing page, with an in-browser demo |
 | `scripts/site.sh` | redraws the landing page's pictures with the CLI |
@@ -106,6 +119,8 @@ out beside this repository (`../rime`).
 cd rust
 cargo build --release        # rust/target/release/dotterel and dotterel-gui
 ```
+
+The Swift library needs neither Rust nor rime: `swift build` at the top.
 
 ## License
 
